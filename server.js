@@ -30,7 +30,7 @@ http.createServer(async(req,res)=>{try{
  }
  if(req.method==='GET'){
   let file=u.pathname==='/'?'index.html':u.pathname.slice(1);if(!['index.html','style.css','app.js'].includes(file))return send(res,404,{error:'No encontrado'});
-  res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-store'});return fs.createReadStream(path.join(__dirname,'public',file)).pipe(res);
+  res.writeHead(200,{'Content-Type':mime[path.extname(file)],'Cache-Control':'no-store'});return fs.createReadStream(path.join(__dirname,file)).pipe(res);
  }
  send(res,405,{error:'Método no permitido'});
  }catch(e){send(res,400,{error:e.message||'Error de solicitud'})}
